@@ -1,0 +1,37 @@
+# quiz_app.py
+# Simple Python Quiz App by Malika
+
+def run_quiz(questions):
+    score = 0
+    for q in questions:
+        print("\n" + q["question"])
+        for option in q["options"]:
+            print(option)
+        answer = input("Enter your answer (A/B/C/D): ").strip().upper()
+        if answer == q["correct"]:
+            print("✅ Correct!")
+            score += 1
+        else:
+            print(f"❌ Wrong! The correct answer is {q['correct']}.")
+    print(f"\nYour final score: {score}/{len(questions)}")
+
+questions = [
+    {
+        "question": "Which programming language is known for its snake logo?",
+        "options": ["A. Java", "B. Python", "C. C++", "D. HTML"],
+        "correct": "B"
+    },
+    {
+        "question": "What does HTML stand for?",
+        "options": ["A. Hyper Text Markup Language", "B. Home Tool Markup Language", "C. Hyperlinks and Text Markup Language", "D. None"],
+        "correct": "A"
+    },
+    {
+        "question": "Which data type is used to store True/False values in Python?",
+        "options": ["A. string", "B. bool", "C. int", "D. list"],
+        "correct": "B"
+    }
+]
+
+print("🎯 Welcome to the Python Quiz App!")
+run_quiz(questions)
